@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Notes Sharing</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div>
+            <p class="eyebrow">Student resource hub</p>
+            <h1>College Notes Sharing</h1>
+        </div>
+        <button id="open-upload" class="primary-button" type="button">Share a note</button>
+    </header>
+
+    <main>
+        <section class="toolbar" aria-label="Note filters">
+            <label>
+                Search
+                <input id="search" type="search" placeholder="Title, subject, or description">
+            </label>
+            <label>
+                Subject
+                <input id="subject" type="text" placeholder="All subjects">
+            </label>
+        </section>
+
+        <p id="status" class="status" role="status"></p>
+        <section id="notes" class="notes-grid" aria-live="polite"></section>
+    </main>
+
+    <dialog id="upload-dialog">
+        <form id="upload-form">
+            <div class="dialog-heading">
+                <div>
+                    <p class="eyebrow">Upload</p>
+                    <h2>Share your notes</h2>
+                </div>
+                <button id="close-upload" class="icon-button" type="button" aria-label="Close">&times;</button>
+            </div>
+
+            <label>
+                Title
+                <input name="title" required maxlength="120" placeholder="Data Structures Unit 1">
+            </label>
+            <label>
+                Subject
+                <input name="subject" required maxlength="80" placeholder="Computer Science">
+            </label>
+            <label>
+                Description
+                <textarea name="description" maxlength="500" placeholder="Briefly describe the notes"></textarea>
+            </label>
+            <label>
+                File
+                <input name="file" type="file" required accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.jpg,.jpeg,.png">
+            </label>
+            <button class="primary-button" type="submit">Upload note</button>
+        </form>
+    </dialog>
+
+    <script src="/app.js"></script>
+</body>
+</html>

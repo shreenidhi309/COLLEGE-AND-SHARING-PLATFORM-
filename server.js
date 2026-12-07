@@ -1,8 +1,9 @@
 const express = require("express");
 const mongoose = require("mongoose");
-const multer = require("multer");
 const dotenv = require("dotenv");
 const cors = require("cors");
+const path = require("path");
+const notesRouter = require("./backend/routes/notes");
 
 dotenv.config();
 
@@ -10,9 +11,11 @@ const app = express();
 
 app.use(express.json());
 app.use(cors());
+app.use("/api/notes", notesRouter);
+app.use(express.static(path.join(__dirname, "frontend")));
 
 app.get("/", (req, res) => {
-    res.send("College Notes Sharing Platform Running!");
+    res.sendFile(path.join(__dirname, "frontend", "index.html"));
 });
 
 const PORT = process.env.PORT || 5000;
