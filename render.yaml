@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: college-notes-sharing-platform
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: MONGO_URI
+        sync: false
