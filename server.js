@@ -4,6 +4,9 @@ const dotenv = require("dotenv");
 const cors = require("cors");
 const path = require("path");
 const notesRouter = require("./backend/routes/notes");
+const communityRouter = require("./backend/routes/community");
+const chatRouter = require("./backend/routes/chat");
+const aiRouter = require("./backend/routes/ai");
 
 dotenv.config();
 
@@ -12,6 +15,9 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 app.use("/api/notes", notesRouter);
+app.use("/api/community", communityRouter);
+app.use("/api/chat", chatRouter);
+app.use("/api/ai", aiRouter);
 app.use(express.static(path.join(__dirname, "frontend")));
 
 app.get("/", (req, res) => {

@@ -187,6 +187,148 @@ dialog::backdrop {
     font-size: 1.35rem;
 }
 
+.feature-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.tab {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 10px 14px;
+    color: var(--muted);
+    background: var(--surface);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tab.active {
+    border-color: var(--brand);
+    color: white;
+    background: var(--brand);
+}
+
+.section-heading,
+.dialog-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.section-heading {
+    margin-bottom: 18px;
+}
+
+.section-heading h2,
+.dialog-heading h2 {
+    margin-bottom: 0;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.card,
+.panel {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    background: var(--surface);
+}
+
+.meta {
+    color: var(--brand);
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.notification-button {
+    position: relative;
+    width: auto;
+    min-width: 48px;
+}
+
+.badge {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    min-width: 20px;
+    border-radius: 999px;
+    padding: 2px 5px;
+    color: white;
+    background: #dc2626;
+    font-size: 0.75rem;
+}
+
+.dialog-form {
+    display: grid;
+    gap: 14px;
+    padding: 24px;
+}
+
+.reply-form {
+    display: grid;
+    grid-template-columns: 120px 1fr auto;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.chat-layout {
+    display: grid;
+    grid-template-columns: minmax(220px, 300px) 1fr;
+    gap: 16px;
+}
+
+.chat-layout form,
+.summarizer {
+    display: grid;
+    gap: 12px;
+}
+
+.chat-messages {
+    height: 420px;
+    overflow-y: auto;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 4px 18px;
+}
+
+.chat-message {
+    display: grid;
+    max-width: 75%;
+    margin: 8px 0;
+    border-radius: 10px;
+    padding: 9px 12px;
+    background: #eef2ff;
+}
+
+.chat-message.mine {
+    margin-left: auto;
+    background: #dcfce7;
+}
+
+.chat-send {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.summarizer {
+    max-width: 800px;
+}
+
+#summary-result {
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+}
+
 @media (max-width: 620px) {
     .header {
         align-items: start;
@@ -199,5 +341,15 @@ dialog::backdrop {
 
     .toolbar {
         grid-template-columns: 1fr;
+    }
+
+    .chat-layout,
+    .reply-form {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        gap: 12px;
     }
 }
